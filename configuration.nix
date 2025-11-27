@@ -1,0 +1,297 @@
+# Edit this configuration file to define what should be installed on
+# your system.  Help is available in the configuration.nix(5) man page
+# and in the NixOS manual (accessible by running ‘nixos-help’).
+
+{ config, pkgs, ... }:
+
+{
+  imports =
+    [ # Include the results of the hardware scan.
+      ./hardware-configuration.nix
+    ];
+
+  # Bootloader.
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+
+  # Use latest kernel.
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+
+  networking.hostName = "anewlaptop"; # Define your hostname.
+  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
+
+  # Configure network proxy if necessary
+  # networking.proxy.default = "http://user:password@proxy:port/";
+  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
+
+  # Enable networking
+  networking.networkmanager = {
+    enable = true;
+    dns = "none";
+    insertNameservers = [ "1.1.1.1" "1.0.0.1" ];
+  };
+  # networking.nameservers = [ "1.1.1.1" "1.0.0.1" ];
+
+  # Set your time zone.
+  time.timeZone = "Asia/Ho_Chi_Minh";
+
+  # Select internationalisation properties.
+  i18n.defaultLocale = "en_US.UTF-8";
+
+  i18n.extraLocaleSettings = {
+    LC_ADDRESS = "vi_VN";
+    LC_IDENTIFICATION = "vi_VN";
+    LC_MEASUREMENT = "vi_VN";
+    LC_MONETARY = "vi_VN";
+    LC_NAME = "vi_VN";
+    LC_NUMERIC = "vi_VN";
+    LC_PAPER = "vi_VN";
+    LC_TELEPHONE = "vi_VN";
+    LC_TIME = "vi_VN";
+  };
+  
+  i18n.inputMethod = {
+    type = "fcitx5";
+    fcitx5 = {
+      waylandFrontend = true;
+      addons = with pkgs; [ fcitx5-bamboo ];
+    };
+  };
+
+  # Enable the X11 windowing system.
+  # You can disable this if you're only using the Wayland session.
+  services.xserver.enable = true;
+
+  # Enable the KDE Plasma Desktop Environment.
+  # services.displayManager.sddm.enable = true;
+  services.displayManager.sddm = {
+    enable = true;
+    extraPackages = with pkgs; [
+      kdePackages.qtvirtualkeyboard
+    ];
+  };
+  services.desktopManager.plasma6.enable = true;
+
+  # Configure keymap in X11
+  services.xserver.xkb = {
+    layout = "us";
+    variant = "";
+  };
+  services.xserver.videoDrivers = [ "modesetting" ];
+
+  # Enable CUPS to print documents.
+  services.printing.enable = true;
+
+  # Enable sound with pipewire.
+  services.pulseaudio.enable = false;
+  security.rtkit.enable = true;
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+    wireplumber.enable = true;
+    wireplumber.extraConfig.no-ucm = {
+      "monitor.alsa.properties" = {
+        "alsa.use-ucm" = false;
+      };
+    };
+    # If you want to use JACK applications, uncomment this
+    #jack.enable = true;
+
+    # use the example session manager (no others are packaged yet so this is enabled by default,
+    # no need to redefine it in your config for now)
+    #media-session.enable = true;
+  };
+
+    # Enable touchpad support (enabled default in most desktopManager).
+  services.libinput.enable = true;
+  services.flatpak.enable = true;
+  services.power-profiles-daemon.enable = true;
+  services.upower.enable = true;
+  systemd.services.flatpak-repo = {
+    wantedBy = [ "multi-user.target" ];
+
+    path = [ pkgs.flatpak ];
+    script = ''
+      flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+      '';
+  };
+
+  # Define a user account. Don't forget to set a password with ‘passwd’.
+  users.users.qhuy = {
+    isNormalUser = true;
+    description = "Quang Huy";
+    extraGroups = [ "networkmanager" "wheel" "input" ];
+    packages = with pkgs; [
+      kdePackages.kate
+      # thunderbird
+    ];
+  };
+
+  # Install firefox.
+  programs.firefox.enable = true;
+  # programs.waybar.enable = true;
+  programs.niri.enable = true;
+  programs.starship = {
+    enable = true;
+    presets = [ "nerd-font-symbols" ];
+  };
+
+# Allow unfree packages
+  nixpkgs.config.allowUnfree = true;
+
+  # List packages installed in system profile. To search, run:
+  # $ nix search wget
+  environment.systemPackages = with pkgs; [
+  # EDITORS
+    vim
+    neovim
+  # CLI UTILITIES
+    wget
+    git
+    bat
+    ripgrep
+    fd
+    eza
+  # TUI UTILITIES
+    yazi
+    lazygit
+    zellij
+    btop
+    duf
+    gdu
+    ncdu
+    erdtree
+  # GUI UTILITIES
+    gparted
+    ibus-engines.bamboo
+    alacritty
+    xwayland-satellite
+    pomodoro-gtk
+    mpv
+    feh
+    swaynotificationcenter
+  # RICING
+    waybar
+    fuzzel
+    wlogout
+    swaylock
+    brightnessctl
+    pavucontrol
+    blueberry
+    fzf
+    rofi
+    libnotify
+  # COMPOSITORS STUFF
+    xdotool
+    wev
+    eww
+    wl-clipboard
+    xclip
+  # THEMING STUFF
+    gtk3
+    andromeda-gtk-theme
+    papirus-icon-theme
+    adwaita-icon-theme
+    bibata-cursors
+    libsForQt5.qtstyleplugin-kvantum
+    qt6Packages.qtstyleplugin-kvantum
+  # DEV STUFF
+    nodejs
+    zed-editor
+    typst
+    gawk
+  # SYSTEM STUFF
+    powertop
+    linuxPackages.turbostat
+    acpica-tools
+    xxd
+    bc
+    libva-utils
+    nwg-look
+  ];
+  environment.sessionVariables = {
+    NIXOS_OZONE_WL = "1";
+    EDITOR = "nvim";
+    LIBVA_DRIVER_NAME = "iHD";
+    QS_ICON_THEME = "Papirus-Light";
+    QT_QPA_PLATFORMTHEME = "gtk3";
+  };
+  environment.shellAliases = {
+    ll = "eza -l --color=auto --icons=auto";
+    etreeall = "eza --tree";
+  };
+  programs.zoxide = {
+    enable = true;
+    enableBashIntegration = true;
+  };
+
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+    extraPackages = with pkgs; [
+      intel-media-driver
+      vpl-gpu-rt
+    ];
+  };
+  hardware.enableRedistributableFirmware = true;
+  hardware.enableAllFirmware = true;
+  hardware.bluetooth.enable = true;
+  networking.firewall = {
+    enable = true;
+    checkReversePath = false;
+  };
+
+  fonts.packages = with pkgs; [
+    noto-fonts
+    noto-fonts-color-emoji
+    noto-fonts-cjk-serif
+    noto-fonts-cjk-sans
+    noto-fonts-monochrome-emoji
+
+    liberation_ttf
+
+    nerd-fonts.jetbrains-mono
+    nerd-fonts.fira-code
+    nerd-fonts.fira-mono
+    nerd-fonts.noto
+
+    roboto
+    roboto-slab
+    roboto-serif
+    roboto-mono
+  ];
+  fonts.fontconfig.useEmbeddedBitmaps = true;
+  fonts.fontDir.enable = true;
+
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
+  # Some programs need SUID wrappers, can be configured further or are
+  # started in user sessions.
+  # programs.mtr.enable = true;
+  # programs.gnupg.agent = {
+  #   enable = true;
+  #   enableSSHSupport = true;
+  # };
+
+  # List services that you want to enable:
+
+  # Enable the OpenSSH daemon.
+  # services.openssh.enable = true;
+
+  # Open ports in the firewall.
+  # networking.firewall.allowedTCPPorts = [ ... ];
+  # networking.firewall.allowedUDPPorts = [ ... ];
+  # Or disable the firewall altogether.
+  # networking.firewall.enable = false;
+  
+  # This value determines the NixOS release from which the default
+  # settings for stateful data, like file locations and database versions
+  # on your system were taken. It‘s perfectly fine and recommended to leave
+  # this value at the release version of the first install of this system.
+  # Before changing this value read the documentation for this option
+  # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
+  system.stateVersion = "25.05"; # Did you read the comment?
+
+}

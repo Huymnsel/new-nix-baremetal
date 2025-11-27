@@ -1,0 +1,160 @@
+{
+    "margin-top" : 0,
+    "margin-bottom" : 0,
+    "margin-left" : 5, 
+    "margin-right" : 5,
+    "layer" : "top",
+    "position" : "top",
+
+    "modules-left" : [ "niri/workspaces", "niri/window" ],
+    "modules-center" : [ "custom/distro" ],
+    "modules-right" : [ "tray", "niri/language", "network", "battery", "backlight", "pulseaudio", "bluetooth", "clock" ],
+
+      /* Modules configuration */
+
+      "niri/workspaces" : {
+          "on-click" : "activate",
+          "all-outputs" : false,
+          "active-only" : false,
+          "format" : "{icon}",
+          "format-icons" : {
+              "1" : " ",
+              "2" : " ",
+              "3" : "󰊴 ",
+              "4" : " ",
+              "5" : " ",
+              "6" : " "
+              // "7" : " ",
+              // "8" : " ",
+              // "9" : " ",
+              // "10" : " ",
+          }
+      },
+
+      "niri/window" : {
+          "icon" : true
+      },
+
+      "custom/distro" : {
+          "format" : " ",
+          "on-click" : "wlogout",
+          "on-click-release" : "sleep 0"
+      },
+
+      "tray" : {
+          "icon-size" : 13,
+          "spacing" : 8
+      },
+
+      "niri/language": {
+	"format": "Lang: {long}",
+	"format-en": "AMERICA, HELL YEAH!",
+	"format-tr": "As bayrakları"
+      },
+
+      "network" : {
+          "interface": "wlp0s20f3",
+          "format": "{ifname}",
+          "format-wifi": "{icon} {essid} ({signalStrength}%)",
+          "format-disconnected": "󰤯 ",
+          "format-disabled": "󰤮 ",
+          "format-icons": [
+              "󰤟 ", "󰤢 ", "󰤥 ", "󰤨 "
+          ],
+          "on-click": "alacritty -e ~/.config/waybar/scripts/network.sh",
+          "on-click-right": "nmcli radio wifi off",
+          "tooltip-format-wifi": "{essid} {ipaddr} ({signalStrength}%)",
+          "tooltip-format-disconnected": "Disconnected",
+          "tooltip-format-disabled": "Disabled"
+      },
+
+      "battery" : {
+          "bat": "BAT0",
+          "states" : {
+              "warning" : "30",
+              "critical" : "15"
+          },
+          "format" : "{icon}{capacity}%",
+          "tooltip-format" : "{timeTo} {capacity}%",
+          "format-charging" : "󱐋{capacity}%",
+          "format-plugged" : " {capacity}%",
+          "format-alt" : "{time} {icon}",
+          "format-icons" : [ "  ", "  ", "  ", "  ", "  "]
+      },
+
+      "backlight" : {
+          "format" : "{icon}{percent}%",
+          "format-icons" : [ "󰃞 ", "󰃟 ", "󰃠 " ],
+          "on-scroll-up" : "brightnessctl --class=backlight set +1%",
+          "on-scroll-down" : "brightnessctl --class=backlight set 1%-"
+      },
+
+      "pulseaudio" : {
+          "format" : "{icon}{volume}% {format_source}",
+          "format-bluetooth" : "{icon} {volume}%",
+          "format-bluetooth-muted" : "   {volume}%",
+          "format-source" : "",
+          "format-source-muted" : "",
+          "format-muted" : "  {format_source}",
+          "format-icons" : {
+              "headphone" : " ",
+              "hands-free" : " ",
+              "headset" : " ",
+              "phone" : " ",
+              "portable" : " ",
+              "car" : " ",
+              "default" : [" ", " ", "  "]
+          },
+          "tooltip-format" : "{desc} {volume}%",
+          "on-click" : "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+          "on-click-right" : "pactl set-source-mute @DEFAULT_SOURCE@ toggle",
+          "on-click-middle" : "pavucontrol",
+          "on-click-release" : "sleep 0",
+          "on-click-middle-release" : "sleep 0"
+      },
+
+      "bluetooth" : {
+          "format" : " {status}",
+          "format-disabled" : "󰂲",
+          "format-off" : "",
+          "interval" : 30,
+          "on-click" : "blueberry",
+          "format-no-controller" : ""
+      }, 
+
+      "clock" : {
+          "tooltip-format" : "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+          "format" : "{:%H:%M}",
+          "format-alt" : " {:%H:%M %A, %B %d, %Y}"
+      },
+    
+    /*-------------
+	    options
+	-------------*/
+
+	// "expand-center":
+	// "expand-left":
+	// "expand-right":
+	// "layer": "top",
+	// "output":
+	// "position":
+	// "height": 0,
+	// "width": 0,
+	// "margin": 0,
+	// "margin-top":
+	// "margin-left":
+	// "margin-bottom":
+	// "margin-right":
+	// "no-center":
+	// "spacing": 0,
+	// "name":
+	// "mode": "dock",
+	// "start_hidden":
+	// "modifier-reset":
+	// "exclusive":
+	// "fixed-center":
+	// "passthrough":
+	// "ipc":
+	// "id":
+	"reload_style_on_change": true
+}

@@ -1,0 +1,188 @@
+* {
+
+    border: none;
+    font-family: JetBrainsMono Nerd Font, sans-serif;
+    font-size: 14px;
+    background-color: transparent;
+}
+
+#workspaces {
+    background-color: #68686a;
+    padding: 0 10px;
+    margin: 5px 2px 5px 2px;
+    border: 1px solid rgba(0, 0, 0, 0);
+    border-radius: 6px;
+    background-clip: padding-box;
+}
+
+#workspaces button {
+    background-color: #68686a;
+    padding: 0 5px;
+    min-width: 20px;
+    color: #cdd6f4;
+}
+
+#workspaces button:hover {
+    background-color: rgba(0, 0, 0, 0)
+}
+
+#workspaces button.active {
+    color: #89b4fa;
+}
+
+#workspaces button.urgent {
+    color: #f38ba8;
+}
+
+#window {
+    background-color: #fab387;
+    color: #181825;
+    padding: 0 10px;
+    border: 1px solid rgba(0, 0, 0, 0);
+    border-radius: 6px;
+    background-clip: padding-box;
+}
+
+window#waybar.empty #window {
+    background-color: transparent;
+    border-radius: 6px; 
+    color: #cdd6f4;
+    opacity: 1;
+    transition-property: background-color;
+    transition-duration: .5s;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+window#hyprland-window {
+    background-color: #181825;
+} 
+
+window#niri-window {
+    background-color: #181825;
+}
+
+#custom-distro {
+    color: #89b4fa;
+    background-color: transparent;
+    font-size: 20px;
+    margin: 1px;
+    padding: 0px 0px 0px 6px;
+    border: 1px solid rgba(0, 0, 0, 0);
+    border-radius: 6px;
+    background-clip: padding-box;
+}
+
+#tray {
+    background-color: #fab387;
+    padding: 0 10px;
+    margin: 5px 2px 5px 2px;
+    border: 1px solid rgba(0, 0, 0, 0);
+    border-radius: 6px;
+    background-clip: padding-box;
+}
+
+#network {
+    padding: 0 10px 0 10px;
+    background-color: #a6ffa1;
+    color: #181825;
+    margin: 5px 2px 5px 2px;
+    border: 1px solid rgba(0, 0, 0, 0);
+    border-radius: 6px;
+    background-clip: padding-box;
+}
+
+#network.disabled {
+    padding: 0 10px 0 12px;
+}
+
+#battery {
+    padding: 0 10px;
+    background-color: #a6e3a1;
+    color: #181825;
+    margin: 5px 2px 5px 2px;
+    border: 1px solid rgba(0, 0, 0, 0);
+    border-radius: 6px;
+    background-clip: padding-box;
+}
+
+#battery.warning {
+    padding: 0 10px;
+    background-color: #ffffa1;
+    color: #181825;
+}
+
+#battery.charging, #battery.plugged, #battery.full {
+    padding: 0 10px;
+    background-color: #a6ffa1;
+    color: #181825;
+}
+
+@keyframes blink {
+    to {
+        background-color: #181825;
+        color: #f38ba8;
+    }
+}
+
+#battery.critical:not(.charging) {
+    padding: 0 10px;
+    background-color: #f38ba8;
+    color: #181825;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+#backlight {
+    background-color: #fefd92;
+    padding: 0 10px;
+    margin: 5px 2px 5px 2px;
+    border: 1px solid rgba(0, 0, 0, 0);
+    border-radius: 6px;
+    background-clip: padding-box;
+    padding: 0 10px;
+    color: #181825;
+}
+
+#pulseaudio {
+    background-color: #92fefe;
+    padding: 0 10px;
+    margin: 5px 2px 5px 2px;
+    border: 1px solid rgba(0, 0, 0, 0);
+    border-radius: 6px;
+    background-clip: padding-box;
+    padding: 0 10px;
+    color: #181825;
+}
+
+#pulseaudio.muted {
+    padding: 0 10px;
+    background-color: #f38ba8;
+    color: #181825;
+}
+
+#bluetooth {
+    background-color: #9492fe;
+    padding: 0 10px;
+    margin: 5px 2px 5px 2px;
+    border: 1px solid rgba(0, 0, 0, 0);
+    border-radius: 6px;
+    background-clip: padding-box;
+    color: #181825;   
+}
+
+#clock {
+    background-color: #e692fe;
+    padding: 0 20px;
+    margin: 5px 2px 5px 2px;
+    border: 1px solid rgba(0, 0, 0, 0);
+    border-radius: 6px;
+    background-clip: padding-box;
+    color: #181825;
+}
+
