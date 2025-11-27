@@ -2,7 +2,8 @@
   description = "NixOS with Noctalia";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs2505.url = "github:nixos/nixpkgs/nixos-25.05";
 
     noctalia = {
       url = "github:noctalia-dev/noctalia-shell";
@@ -16,7 +17,7 @@
       specialArgs = { inherit inputs; };
       modules = [
         ./configuration.nix
-        # ./noctalia.nix
+        ./noctalia.nix
       ];
     };
 

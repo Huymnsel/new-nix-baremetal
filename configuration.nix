@@ -210,13 +210,15 @@
     bc
     libva-utils
     nwg-look
+    fcitx5-bamboo
+    fcitx5
   ];
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";
     EDITOR = "nvim";
     LIBVA_DRIVER_NAME = "iHD";
     QS_ICON_THEME = "Papirus-Light";
-    QT_QPA_PLATFORMTHEME = "gtk3";
+    # QT_QPA_PLATFORMTHEME = "gtk3";
   };
   environment.shellAliases = {
     ll = "eza -l --color=auto --icons=auto";
