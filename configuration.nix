@@ -52,9 +52,13 @@
   
   i18n.inputMethod = {
     type = "fcitx5";
+    enable = true;
     fcitx5 = {
       waylandFrontend = true;
-      addons = with pkgs; [ fcitx5-bamboo ];
+      addons = with pkgs; [
+        kdePackages.fcitx5-qt
+        fcitx5-bamboo
+      ];
     };
   };
 
@@ -210,8 +214,6 @@
     bc
     libva-utils
     nwg-look
-    fcitx5-bamboo
-    fcitx5
   ];
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";
