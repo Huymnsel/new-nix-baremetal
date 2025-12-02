@@ -246,8 +246,8 @@ layout {
     }
 
     struts {
-        left 64
-        right 64
+        left 36
+        right 32
     }
 }
 
@@ -345,11 +345,11 @@ window-rule {
     clip-to-geometry true
 }
 
-window-rule {
-    match app-id="alacritty"
-
-    opacity 0.9
-}
+// window-rule {
+//     match app-id="alacritty"
+//
+//     opacity 0.3
+// }
 
 binds {
     // Keys consist of modifiers separated by + signs, followed by an XKB key name

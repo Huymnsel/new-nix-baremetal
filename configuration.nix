@@ -2,8 +2,14 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
+let
+  pkgs-stable = import inputs.nixpkgs2511 {
+    system = pkgs.stdenv.hostPlatform.system;
+    # config.allowUnfree = true;
+  };
+in
 {
   imports =
     [ # Include the results of the hardware scan.
@@ -16,6 +22,7 @@
 
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.supportedFilesystems = [ "ntfs" ];
 
   networking.hostName = "anewlaptop"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -99,6 +106,15 @@
       "monitor.alsa.properties" = {
         "alsa.use-ucm" = false;
       };
+    extraConfig.pipewire = {
+      "10-set-quantums" = {
+          "context.properties" = {
+            "default.clock.quantum" = 2048;
+            "default.clock.min-quantum" = 1024;
+            "default.clock.max-quantum" = 4096;
+          };
+        };
+      };
     };
     # If you want to use JACK applications, uncomment this
     #jack.enable = true;
@@ -135,6 +151,7 @@
 
   # Install firefox.
   programs.firefox.enable = true;
+  programs.chromium.enable = true;
   # programs.waybar.enable = true;
   programs.niri.enable = true;
   programs.starship = {
@@ -187,6 +204,7 @@
     fzf
     rofi
     libnotify
+    swaybg
   # COMPOSITORS STUFF
     xdotool
     wev
@@ -206,6 +224,10 @@
     zed-editor
     typst
     gawk
+    temurin-jre-bin
+    gcc
+    pkgs-stable.clang-tools
+    lua-language-server
   # SYSTEM STUFF
     powertop
     linuxPackages.turbostat
@@ -214,21 +236,32 @@
     bc
     libva-utils
     nwg-look
+    easyeffects
+    nvtopPackages.intel
+    intel-gpu-tools
+    protonvpn-gui
+    chromium # look at enabled programs
+    # inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";
     EDITOR = "nvim";
     LIBVA_DRIVER_NAME = "iHD";
     QS_ICON_THEME = "Papirus-Light";
+    GEMINI_API_KEY = "AIzaSyDXdRFIrB5ID3W8tRAVzCcTthQBbbxNEaE";
+    MANPAGER = "nvim +Man!";
+    HISTCONTROL = "erasedups";
+    HISTSIZE = "1000";
     # QT_QPA_PLATFORMTHEME = "gtk3";
   };
   environment.shellAliases = {
     ll = "eza -l --color=auto --icons=auto";
     etreeall = "eza --tree";
   };
+  programs.bash.enable = true;
   programs.zoxide = {
     enable = true;
-    enableBashIntegration = true;
+    # enableBashIntegration = true;
   };
 
   hardware.graphics = {
