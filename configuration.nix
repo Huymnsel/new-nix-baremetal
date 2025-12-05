@@ -5,7 +5,7 @@
 { config, pkgs, inputs, ... }:
 
 let
-  pkgs-stable = import inputs.nixpkgs2511 {
+  pkgs-stable = import inputs.nixpkgs2505 {
     system = pkgs.stdenv.hostPlatform.system;
     # config.allowUnfree = true;
   };
@@ -223,11 +223,13 @@ in
     nodejs
     zed-editor
     typst
+    tinymist
     gawk
     temurin-jre-bin
     gcc
     pkgs-stable.clang-tools
     lua-language-server
+    emacs
   # SYSTEM STUFF
     powertop
     linuxPackages.turbostat
@@ -241,6 +243,8 @@ in
     intel-gpu-tools
     protonvpn-gui
     chromium # look at enabled programs
+    cliphist
+    croc
     # inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
   environment.sessionVariables = {

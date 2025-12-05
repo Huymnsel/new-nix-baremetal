@@ -21,6 +21,9 @@ vim.opt.foldmethod = "expr"
 vim.opt.foldexpr = "nvim_treesitter#foldexpr()"
 vim.opt.foldlevel = 99
 
+vim.opt.tabstop = 4
+vim.opt.shiftwidth = 4
+
 vim.opt.expandtab = true
 vim.opt.smartindent = true
 vim.opt.smarttab = true
@@ -35,6 +38,8 @@ vim.cmd [[set completeopt=menu,popup,menuone]]
 vim.lsp.enable(
 	{
 		"lua_ls",
+        "clangd",
+        "tinymist",
 	}
 )
 
@@ -64,6 +69,11 @@ map("n", "<leader>bb", ":edit #<cr>")
 map("n", "<leader>bd", ":bdelete")
 map("n", "<leader>bn", ":bnext<CR>", { desc = "Next buffer" })
 map("n", "<leader>bp", ":bprevious<CR>", { desc = "Previous buffer" })
+map("n", "<leader>be", ":b ", { desc = "Edit buffer" })
+
+vim.keymap.set('i', '<Tab>', function()
+    return vim.fn.pumvisible() == 1 and "<C-n>" or "<Tab>"
+end, { expr = true })
 
 vim.keymap.set("n", "<C-Up>", ":resize +2<CR>", { desc = "Increase window height" })
 vim.keymap.set("n", "<C-Down>", ":resize -2<CR>", { desc = "Decrease window height" })

@@ -3,7 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs2511.url = "github:nixos/nixpkgs/nixos-25.11";
+    nixpkgs2505.url = "github:nixos/nixpkgs/nixos-25.05";
 
     noctalia = {
       url = "github:noctalia-dev/noctalia-shell";
@@ -16,7 +16,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, nixpkgs2511, ... }@inputs: {
+  outputs = { self, nixpkgs, nixpkgs2505, ... }@inputs: {
     nixosConfigurations.anewlaptop = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
