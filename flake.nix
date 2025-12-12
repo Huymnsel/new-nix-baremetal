@@ -16,13 +16,32 @@
     };
   };
 
-  outputs = { self, nixpkgs, nixpkgs2505, ... }@inputs: {
+  outputs = { self, nixpkgs, nixpkgs2505, ... }@inputs:
+  # let
+  #   system = "x86_64-linux";
+  #   pkgs = nixpkgs.legacyPackages.${system};
+  # in
+  {
     nixosConfigurations.anewlaptop = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
       modules = [
         ./configuration.nix
         ./noctalia.nix
+        # ({ pkgs, ... }:
+        # {
+        #   environment.systemPackages = [
+        #     (pkgs.callPackage ./my-prism.nix { })
+        #   ];
+        # })
+
+        # ({ pkgs, ... }: {
+        #   nixpkgs.overlays = [
+        #     (final: prev: {
+        #       prismlauncher-mypkg = final.callPackage ./pkgs/prismlauncher-mypkg/package.nix { };
+        #     })
+        #   ];
+        # }) # Then inside configuration.nix get inside systemPackages pkgs.prismlauncher-mypkg
       ];
     };
 

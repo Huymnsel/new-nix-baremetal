@@ -142,7 +142,7 @@ in
   users.users.qhuy = {
     isNormalUser = true;
     description = "Quang Huy";
-    extraGroups = [ "networkmanager" "wheel" "input" ];
+    extraGroups = [ "podman" "docker" "networkmanager" "wheel" "input" ];
     packages = with pkgs; [
       kdePackages.kate
       # thunderbird
@@ -159,8 +159,46 @@ in
     presets = [ "nerd-font-symbols" ];
   };
 
-# Allow unfree packages
+  # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
+
+  programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = with pkgs; [
+  # FOR PRISM LAUNCHER
+    stdenv.cc.cc.lib
+    openal
+    alsa-lib
+    libjack2
+    pipewire
+    libpulseaudio
+
+    libGL
+    libglvnd
+    xorg.libX11
+    xorg.libXcursor
+    xorg.libXext
+    xorg.libXrandr
+    xorg.libXxf86vm
+
+    systemd
+    vulkan-loader
+
+    qt6.qtbase
+    qt6.qtsvg
+    qt6.qtwayland
+    qt6.qt5compat
+    qt6.qtnetworkauth
+
+    # mesa
+    # libdrm
+  ];
+
+  virtualisation.docker.enable = true;
+  # virtualisation.podman = {
+  #   enable = true;
+  #   dockerCompat = true;
+  #   dockerSocket.enable = true;
+  # };
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
@@ -175,6 +213,9 @@ in
     ripgrep
     fd
     eza
+    docker-compose
+    podman-compose
+    # cloudflared
   # TUI UTILITIES
     yazi
     lazygit
@@ -192,7 +233,11 @@ in
     pomodoro-gtk
     mpv
     feh
-    swaynotificationcenter
+    # swaynotificationcenter
+    pcmanfm
+    meld
+    # gitg
+    lutris
   # RICING
     waybar
     fuzzel
@@ -245,6 +290,14 @@ in
     chromium # look at enabled programs
     cliphist
     croc
+    zenity
+    # kdePackages.kdialog
+    junction
+    wineWowPackages.stableFull
+    winetricks
+    # xorg.xrandr
+    # pciutils
+    # mesa-demos
     # inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
   environment.sessionVariables = {
