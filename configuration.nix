@@ -105,19 +105,20 @@ in
     alsa.support32Bit = true;
     pulse.enable = true;
     wireplumber.enable = true;
-    wireplumber.extraConfig.no-ucm = {
-      # "monitor.alsa.properties" = {
-      #   "alsa.use-ucm" = false;
-      # };
-    extraConfig.pipewire = {
-      "10-set-quantums" = {
-          "context.properties" = {
-            "default.clock.quantum" = 2048;
-            "default.clock.min-quantum" = 1024;
-            "default.clock.max-quantum" = 4096;
-          };
-        };
-      };
+    # wireplumber.extraConfig."10-no-ucm" = {
+    # "monitor.alsa.properties" = {
+    #   "alsa.use-ucm" = false;
+    # };
+    # }
+    # extraConfig.pipewire = {
+    #   "10-set-quantums" = {
+    #     "context.properties" = {
+    #       "default.clock.quantum" = 2048;
+    #       "default.clock.min-quantum" = 1024;
+    #       "default.clock.max-quantum" = 4096;
+    #     };
+    #   };
+    # };
     };
     # If you want to use JACK applications, uncomment this
     #jack.enable = true;
