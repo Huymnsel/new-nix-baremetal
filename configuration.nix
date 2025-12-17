@@ -23,6 +23,9 @@ in
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
   boot.supportedFilesystems = [ "ntfs" ];
+  boot.extraModprobeConfig = ''
+    options snd-intel-dspcfg dsp_driver=3
+  '';
 
   networking.hostName = "anewlaptop"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -103,9 +106,9 @@ in
     pulse.enable = true;
     wireplumber.enable = true;
     wireplumber.extraConfig.no-ucm = {
-      "monitor.alsa.properties" = {
-        "alsa.use-ucm" = false;
-      };
+      # "monitor.alsa.properties" = {
+      #   "alsa.use-ucm" = false;
+      # };
     extraConfig.pipewire = {
       "10-set-quantums" = {
           "context.properties" = {
@@ -295,6 +298,8 @@ in
     junction
     wineWowPackages.stableFull
     winetricks
+    gnumake
+    yarn
     # xorg.xrandr
     # pciutils
     # mesa-demos

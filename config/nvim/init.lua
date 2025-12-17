@@ -17,7 +17,7 @@ vim.opt.pumheight = 10
 vim.opt.path = ".,,,**"
 vim.opt.virtualedit = "block"
 
-vim.opt.foldmethod = "expr"
+vim.opt.foldmethod = "indent"
 vim.opt.foldexpr = "nvim_treesitter#foldexpr()"
 vim.opt.foldlevel = 99
 
@@ -30,6 +30,24 @@ vim.opt.smarttab = true
 vim.opt.smartcase = true
 vim.opt.ignorecase = true
 
+vim.opt.list = true
+
+vim.opt.listchars = {
+    tab = '» ',
+    lead = '·',
+    trail = '•',
+    nbsp = '␣',
+    extends = '⟩',
+    precedes = '⟨',
+    eol = '↲',
+}
+
+vim.opt.fillchars = {
+    fold = ' ',
+    foldopen = '▾',
+    foldclose = '▸',
+}
+
 vim.cmd([[set noswapfile]])
 -- vim.cmd([[set path+=**]])
 
@@ -37,7 +55,7 @@ vim.cmd [[set completeopt=menu,popup,menuone]]
 
 vim.lsp.enable(
 	{
-		"lua_ls",
+        "lua_ls",
         "clangd",
         "tinymist",
 	}
