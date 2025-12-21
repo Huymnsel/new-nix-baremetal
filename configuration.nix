@@ -20,11 +20,21 @@ in
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
+  system.nixos.label = "move-libtheora_add-nix-index";
+
+  # boot.loader.grub = {
+  #   enable = true;
+  #   device = "nodev";
+  #   efiSupport = true;
+  #   efiInstallAsRemovable = true;
+  # };
+
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
   boot.supportedFilesystems = [ "ntfs" ];
   boot.extraModprobeConfig = ''
-    options snd-intel-dspcfg dsp_driver=3
+    options snd-intel-dspcfg dsp_driver=1
+    options snd_hda_intel power_save=1
   '';
 
   networking.hostName = "anewlaptop"; # Define your hostname.
@@ -105,11 +115,11 @@ in
     alsa.support32Bit = true;
     pulse.enable = true;
     wireplumber.enable = true;
-    # wireplumber.extraConfig."10-no-ucm" = {
-    # "monitor.alsa.properties" = {
-    #   "alsa.use-ucm" = false;
-    # };
-    # }
+    wireplumber.extraConfig."10-no-ucm" = {
+      "monitor.alsa.properties" = {
+        "alsa.use-ucm" = false;
+      };
+    };
     # extraConfig.pipewire = {
     #   "10-set-quantums" = {
     #     "context.properties" = {
@@ -119,13 +129,12 @@ in
     #     };
     #   };
     # };
-    };
     # If you want to use JACK applications, uncomment this
-    #jack.enable = true;
+    # jack.enable = true;
 
     # use the example session manager (no others are packaged yet so this is enabled by default,
     # no need to redefine it in your config for now)
-    #media-session.enable = true;
+    # media-session.enable = true;
   };
 
     # Enable touchpad support (enabled default in most desktopManager).
@@ -133,6 +142,7 @@ in
   services.flatpak.enable = true;
   services.power-profiles-daemon.enable = true;
   services.upower.enable = true;
+  services.thermald.enable = true;
   systemd.services.flatpak-repo = {
     wantedBy = [ "multi-user.target" ];
 
@@ -168,8 +178,23 @@ in
 
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
+    acl
+    attr
+    bzip2
+    dbus
+    expat
+    fontconfig
+    freetype
+    fuse3
+    icu
+    libsodium
+    util-linux
+    zlib
+    zstd
+
   # FOR PRISM LAUNCHER
     stdenv.cc.cc.lib
+    stdenv.cc.cc
     openal
     alsa-lib
     libjack2
@@ -193,8 +218,8 @@ in
     qt6.qt5compat
     qt6.qtnetworkauth
 
-    # mesa
-    # libdrm
+    mesa
+    libdrm
   ];
 
   virtualisation.docker.enable = true;
@@ -219,6 +244,7 @@ in
     eza
     docker-compose
     podman-compose
+    yt-dlp
     # cloudflared
   # TUI UTILITIES
     yazi
@@ -240,8 +266,39 @@ in
     # swaynotificationcenter
     pcmanfm
     meld
+    bottles
+    qbittorrent
     # gitg
-    lutris
+# LUTRIS =======================================================================
+    (lutris.override {
+        extraLibraries = pkgs: with pkgs; [
+            libtheora
+        ];
+        extraPkgs = pkgs: with pkgs; [
+            # List library dependencies here
+            libogg
+            libvorbis
+            opusfile
+            glib
+            xz          # For liblzma
+            freetype
+            dbus
+            gtk3
+            pango
+            cairo
+            gdk-pixbuf
+            # pkgs.libsoup_2_4
+
+            # GStreamer libs (fixes your specific warnings)
+            gst_all_1.gstreamer
+            gst_all_1.gst-plugins-base
+            gst_all_1.gst-plugins-good
+            gst_all_1.gst-plugins-bad
+            gst_all_1.gst-plugins-ugly
+            gst_all_1.gst-libav
+        ];
+    })
+# ==============================================================================
   # RICING
     waybar
     fuzzel
@@ -277,6 +334,7 @@ in
     temurin-jre-bin
     gcc
     pkgs-stable.clang-tools
+    pkgs-stable.clang
     lua-language-server
     emacs
   # SYSTEM STUFF
@@ -298,9 +356,11 @@ in
     # kdePackages.kdialog
     junction
     wineWowPackages.stableFull
+    # wineWowPackages.waylandFull
     winetricks
-    gnumake
+    # gnumake
     yarn
+    steam-run
     # xorg.xrandr
     # pciutils
     # mesa-demos

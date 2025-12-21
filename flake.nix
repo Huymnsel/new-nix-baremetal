@@ -2,8 +2,13 @@
   description = "NixOS with Noctalia";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/b3aad468604d";
+    #                                   ^^^ latest tested plasma 6.5.4
+    # nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs2505.url = "github:nixos/nixpkgs/nixos-25.05";
+
+    nix-index-database.url = "github:nix-community/nix-index-database";
+    nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
 
     noctalia = {
       url = "github:noctalia-dev/noctalia-shell";
@@ -16,7 +21,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, nixpkgs2505, ... }@inputs:
+  outputs = { self, nixpkgs, nixpkgs2505, nix-index-database, ... }@inputs:
   # let
   #   system = "x86_64-linux";
   #   pkgs = nixpkgs.legacyPackages.${system};
@@ -28,6 +33,7 @@
       modules = [
         ./configuration.nix
         ./noctalia.nix
+        nix-index-database.nixosModules.default
         # ({ pkgs, ... }:
         # {
         #   environment.systemPackages = [

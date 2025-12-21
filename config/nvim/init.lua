@@ -103,6 +103,32 @@ vim.keymap.set("n", "<A-k>", ":m .-2<CR>==", { desc = "Move line up" })
 vim.keymap.set("v", "<A-j>", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
 vim.keymap.set("v", "<A-k>", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
 
+-- For snippet babyyy =====================================
+vim.keymap.set({ 'i', 's' }, '<c-j>', function()
+  if vim.snippet.active({ direction = 1 }) then
+    return '<cmd>lua vim.snippet.jump(1)<cr>'
+  else
+    return '<Tab>'
+  end
+end, { expr = true })
+
+vim.keymap.set({ 'i', 's' }, '<c-k>', function()
+  if vim.snippet.active({ direction = -1 }) then
+    return '<cmd>lua vim.snippet.jump(1)<cr>'
+  else
+    return '<Tab>'
+  end
+end, { expr = true })
+
+-- vim.keymap.set({ 'i', 's' }, '<S-Tab>', function()
+--   if vim.snippet.active({ direction = -1 }) then
+--     return '<cmd>lua vim.snippet.jump(-1)<cr>'
+--   else
+--     return '<Tab>'
+--   end
+-- end, { expr = true })
+-- ========================================================
+
 map("n", "<leader>ls", ":ls<cr>")
 
 map("n", "<leader>tls", ":!ls<cr>")
