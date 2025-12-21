@@ -14,13 +14,14 @@ in
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      ./nix-ld.nix
     ];
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  system.nixos.label = "move-libtheora_add-nix-index";
+  system.nixos.label = "nix-ld-to-new-import";
 
   # boot.loader.grub = {
   #   enable = true;
@@ -176,52 +177,6 @@ in
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
-  programs.nix-ld.enable = true;
-  programs.nix-ld.libraries = with pkgs; [
-    acl
-    attr
-    bzip2
-    dbus
-    expat
-    fontconfig
-    freetype
-    fuse3
-    icu
-    libsodium
-    util-linux
-    zlib
-    zstd
-
-  # FOR PRISM LAUNCHER
-    stdenv.cc.cc.lib
-    stdenv.cc.cc
-    openal
-    alsa-lib
-    libjack2
-    pipewire
-    libpulseaudio
-
-    libGL
-    libglvnd
-    xorg.libX11
-    xorg.libXcursor
-    xorg.libXext
-    xorg.libXrandr
-    xorg.libXxf86vm
-
-    systemd
-    vulkan-loader
-
-    qt6.qtbase
-    qt6.qtsvg
-    qt6.qtwayland
-    qt6.qt5compat
-    qt6.qtnetworkauth
-
-    mesa
-    libdrm
-  ];
-
   virtualisation.docker.enable = true;
   # virtualisation.podman = {
   #   enable = true;
@@ -276,6 +231,10 @@ in
         ];
         extraPkgs = pkgs: with pkgs; [
             # List library dependencies here
+            libgudev
+            libvdpau
+            speex
+
             libogg
             libvorbis
             opusfile
