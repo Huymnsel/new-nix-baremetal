@@ -21,7 +21,7 @@ in
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  system.nixos.label = "nix-ld-to-new-import";
+  system.nixos.label = "add_hexchat";
 
   # boot.loader.grub = {
   #   enable = true;
@@ -223,6 +223,7 @@ in
     meld
     bottles
     qbittorrent
+    hexchat
     # gitg
 # LUTRIS =======================================================================
     (lutris.override {
