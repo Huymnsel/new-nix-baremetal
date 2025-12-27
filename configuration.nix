@@ -21,7 +21,7 @@ in
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  system.nixos.label = "add_hexchat";
+  system.nixos.label = "add-distrobox-and-gdb";
 
   # boot.loader.grub = {
   #   enable = true;
@@ -309,7 +309,7 @@ in
     nvtopPackages.intel
     intel-gpu-tools
     protonvpn-gui
-    chromium # look at enabled programs
+    distrobox
     cliphist
     croc
     zenity
@@ -321,6 +321,8 @@ in
     # gnumake
     yarn
     steam-run
+    gdb
+    unzip
     # xorg.xrandr
     # pciutils
     # mesa-demos
