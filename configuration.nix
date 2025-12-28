@@ -21,7 +21,7 @@ in
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  system.nixos.label = "add-distrobox-and-gdb";
+  system.nixos.label = "appimage-and-librewolf";
 
   # boot.loader.grub = {
   #   enable = true;
@@ -49,7 +49,7 @@ in
   networking.networkmanager = {
     enable = true;
     dns = "none";
-    insertNameservers = [ "1.1.1.1" "1.0.0.1" ];
+    insertNameservers = [ "8.8.8.8" "1.1.1.1" ];
   };
   # networking.nameservers = [ "1.1.1.1" "1.0.0.1" ];
 
@@ -150,7 +150,7 @@ in
     path = [ pkgs.flatpak ];
     script = ''
       flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-      '';
+    '';
   };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
@@ -173,16 +173,41 @@ in
     enable = true;
     presets = [ "nerd-font-symbols" ];
   };
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
-  virtualisation.docker.enable = true;
-  # virtualisation.podman = {
-  #   enable = true;
-  #   dockerCompat = true;
-  #   dockerSocket.enable = true;
-  # };
+  # virtualisation.docker.enable = true;
+  virtualisation.podman = {
+    enable = true;
+    # dockerCompat = true;
+    defaultNetwork.settings = { dns_enabled = true; };
+    dockerSocket.enable = true;
+  };
+  virtualisation.containers.registries = {
+    search = [ "docker.io" "quay.io" "ghcr.io" ];
+    # insecure = [ "localhost:5000" ]; # Uncomment when want to run something like `podman pull localhost:5000/myimage:latest`
+  };
+
+  xdg.portal = {
+    enable = true;
+    wlr.enable = false; # on KDE should disable
+    xdgOpenUsePortal = true;
+
+    extraPortals = [ pkgs.xdg-desktop-portal-gtk pkgs.kdePackages.xdg-desktop-portal-kde pkgs.xdg-desktop-portal-gnome ];
+
+    config = {
+      common.default = [ "gtk" ];
+      kde.default = [ "kde" ];
+      niri.default = [ "gnome" "gtk"  ];
+      niri."org.freedesktop.impl.portal.ScreenCast" = [ "gnome" ];
+      niri."org.freedesktop.impl.portal.Screenshot" = [ "gnome" ];
+    };
+  };
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
@@ -210,6 +235,7 @@ in
     gdu
     ncdu
     erdtree
+    podman-tui
   # GUI UTILITIES
     gparted
     ibus-engines.bamboo
@@ -224,6 +250,7 @@ in
     bottles
     qbittorrent
     hexchat
+    librewolf-bin
     # gitg
 # LUTRIS =======================================================================
     (lutris.override {
@@ -258,7 +285,7 @@ in
             gst_all_1.gst-libav
         ];
     })
-# ==============================================================================
+# ------------------------------------------------------------------------------
   # RICING
     waybar
     fuzzel
@@ -293,6 +320,7 @@ in
     gawk
     temurin-jre-bin
     gcc
+    gdb
     pkgs-stable.clang-tools
     pkgs-stable.clang
     lua-language-server
@@ -310,6 +338,7 @@ in
     intel-gpu-tools
     protonvpn-gui
     distrobox
+    # boxbuddy # distrobox GUI
     cliphist
     croc
     zenity
@@ -321,7 +350,6 @@ in
     # gnumake
     yarn
     steam-run
-    gdb
     unzip
     # xorg.xrandr
     # pciutils
