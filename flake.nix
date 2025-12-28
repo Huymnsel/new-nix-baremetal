@@ -50,6 +50,5 @@
         # }) # Then inside configuration.nix get inside systemPackages pkgs.prismlauncher-mypkg
       ];
     };
-
   };
 }

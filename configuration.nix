@@ -202,7 +202,7 @@ in
 
     config = {
       common.default = [ "gtk" ];
-      kde.default = [ "kde" ];
+      KDE.default = [ "kde" ];
       niri.default = [ "gnome" "gtk"  ];
       niri."org.freedesktop.impl.portal.ScreenCast" = [ "gnome" ];
       niri."org.freedesktop.impl.portal.Screenshot" = [ "gnome" ];
@@ -351,6 +351,7 @@ in
     yarn
     steam-run
     unzip
+    unrar
     # xorg.xrandr
     # pciutils
     # mesa-demos
