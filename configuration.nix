@@ -21,7 +21,7 @@ in
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  system.nixos.label = "appimage-and-librewolf";
+  system.nixos.label = "libreoffice";
 
   # boot.loader.grub = {
   #   enable = true;
@@ -202,7 +202,7 @@ in
 
     config = {
       common.default = [ "gtk" ];
-      KDE.default = [ "kde" ];
+      kde.default = [ "kde" ];
       niri.default = [ "gnome" "gtk"  ];
       niri."org.freedesktop.impl.portal.ScreenCast" = [ "gnome" ];
       niri."org.freedesktop.impl.portal.Screenshot" = [ "gnome" ];
@@ -251,6 +251,9 @@ in
     qbittorrent
     hexchat
     librewolf-bin
+    libreoffice-qt
+    hunspell
+    hunspellDicts.en_US
     # gitg
 # LUTRIS =======================================================================
     (lutris.override {
