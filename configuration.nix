@@ -251,6 +251,7 @@ in
     qbittorrent
     hexchat
     librewolf-bin
+    chromium
     libreoffice-qt
     hunspell
     hunspellDicts.en_US
