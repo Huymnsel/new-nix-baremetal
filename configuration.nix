@@ -21,7 +21,7 @@ in
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  system.nixos.label = "libreoffice";
+  system.nixos.label = "added-stylua";
 
   # boot.loader.grub = {
   #   enable = true;
@@ -328,6 +328,7 @@ in
     pkgs-stable.clang-tools
     pkgs-stable.clang
     lua-language-server
+    stylua
     emacs
   # SYSTEM STUFF
     powertop
