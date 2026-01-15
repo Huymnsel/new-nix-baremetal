@@ -21,7 +21,7 @@ in
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  system.nixos.label = "added-stylua";
+  system.nixos.label = "added-ov_firewall-open-for-copyparty";
 
   # boot.loader.grub = {
   #   enable = true;
@@ -236,6 +236,7 @@ in
     ncdu
     erdtree
     podman-tui
+    ov # better `less`
   # GUI UTILITIES
     gparted
     ibus-engines.bamboo
@@ -325,6 +326,7 @@ in
     temurin-jre-bin
     gcc
     gdb
+    python3
     pkgs-stable.clang-tools
     pkgs-stable.clang
     lua-language-server
@@ -397,6 +399,7 @@ in
   networking.firewall = {
     enable = true;
     checkReversePath = false;
+    allowedTCPPorts = [ 3923 ];
   };
 
   fonts.packages = with pkgs; [
