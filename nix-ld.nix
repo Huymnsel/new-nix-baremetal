@@ -146,6 +146,7 @@
       libxkbcommon
 
       libffi # POKEMON TECTONIC
+      libyaml
 
       libxcrypt-legacy # For natron
       libGLU # For natron

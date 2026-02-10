@@ -21,7 +21,7 @@ in
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  system.nixos.label = "added-ov_firewall-open-for-copyparty";
+  system.nixos.label = "pkm-tectonic-rungoodnow";
 
   # boot.loader.grub = {
   #   enable = true;
