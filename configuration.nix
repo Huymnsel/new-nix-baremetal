@@ -225,6 +225,8 @@ in
     docker-compose
     podman-compose
     yt-dlp
+    aria2
+    fastfetch
     # cloudflared
   # TUI UTILITIES
     yazi
@@ -359,6 +361,8 @@ in
     steam-run
     unzip
     unrar
+
+    onboard
     # xorg.xrandr
     # pciutils
     # mesa-demos
