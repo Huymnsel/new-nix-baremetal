@@ -21,7 +21,7 @@ in
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  system.nixos.label = "pkm-tectonic-rungoodnow";
+  system.nixos.label = "add-java-eclipse_libz-ld";
 
   # boot.loader.grub = {
   #   enable = true;
@@ -258,6 +258,7 @@ in
     libreoffice-qt
     hunspell
     hunspellDicts.en_US
+    eclipses.eclipse-java
     # gitg
 # LUTRIS =======================================================================
     (lutris.override {

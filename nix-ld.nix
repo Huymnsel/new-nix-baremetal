@@ -147,6 +147,7 @@
 
       libffi # POKEMON TECTONIC
       libyaml
+      libz
 
       libxcrypt-legacy # For natron
       libGLU # For natron
