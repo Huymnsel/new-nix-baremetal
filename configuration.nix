@@ -21,7 +21,7 @@ in
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  system.nixos.label = "add-java-eclipse_libz-ld";
+  system.nixos.label = "try-new-wireplumber-for-usbc-headphones";
 
   # boot.loader.grub = {
   #   enable = true;
@@ -116,11 +116,46 @@ in
     alsa.support32Bit = true;
     pulse.enable = true;
     wireplumber.enable = true;
-    wireplumber.extraConfig."10-no-ucm" = {
-      "monitor.alsa.properties" = {
-        "alsa.use-ucm" = false;
+
+    # wireplumber.extraConfig."10-no-ucm" = {
+    #   "monitor.alsa.properties" = {
+    #     "alsa.use-ucm" = false;
+    #   };
+    # };
+
+    wireplumber.extraConfig = {
+      "10-builtin-no-ucm" = {
+        "monitor.alsa.rules" = [
+          {
+            matches = [
+              { "device.name" = "~alsa_card.pci-*"; }
+            ];
+            actions = {
+              update-props = {
+                "api.alsa.use-ucm" = false;
+              };
+            };
+          }
+        ];
+      };
+
+      "11-usb-audio" = {
+        "monitor.alsa.rules" = [
+          {
+            matches = [
+              { "device.name" = "~alsa_card.usb-*"; }
+            ];
+            actions = {
+              update-props = {
+                "api.alsa.use-ucm" = true;
+                "api.alsa.use-acp" = true;
+              };
+            };
+          }
+        ];
       };
     };
+
     # extraConfig.pipewire = {
     #   "10-set-quantums" = {
     #     "context.properties" = {
