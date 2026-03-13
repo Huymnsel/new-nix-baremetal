@@ -2,8 +2,8 @@
   description = "NixOS with Noctalia";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/b3aad468604d";
-    #                                   ^^^ latest tested plasma 6.5.4
+    nixpkgs.url = "github:nixos/nixpkgs/9dcb002ca169";
+    #                                   ^^^ latest tested plasma 6.6.2
     # nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs2505.url = "github:nixos/nixpkgs/nixos-25.05";
 
