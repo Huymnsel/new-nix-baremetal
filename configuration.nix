@@ -21,7 +21,7 @@ in
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  system.nixos.label = "try-new-wireplumber-for-usbc-headphones";
+  system.nixos.label = "add-nh-nix-helper";
 
   # boot.loader.grub = {
   #   enable = true;
@@ -211,6 +211,10 @@ in
   programs.appimage = {
     enable = true;
     binfmt = true;
+  };
+  programs.nh = {
+    enable = true;
+    flake = "/home/tqhuy/nixos-dotfiles";
   };
 
   # Allow unfree packages
