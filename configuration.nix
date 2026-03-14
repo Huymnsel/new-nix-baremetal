@@ -292,7 +292,7 @@ in
     bottles
     qbittorrent
     hexchat
-    # librewolf-bin
+    librewolf-bin
     chromium
     libreoffice-qt
     hunspell
