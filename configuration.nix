@@ -21,7 +21,7 @@ in
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  system.nixos.label = "add-nh-nix-helper";
+  system.nixos.label = "replace-librewolf-with-edge-why-why-why";
 
   # boot.loader.grub = {
   #   enable = true;
@@ -293,6 +293,7 @@ in
     qbittorrent
     hexchat
     librewolf-bin
+    microsoft-edge
     chromium
     libreoffice-qt
     hunspell
