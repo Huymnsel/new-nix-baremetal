@@ -23,13 +23,17 @@
 
   outputs = { self, nixpkgs, nixpkgs2505, nix-index-database, ... }@inputs:
   # let
-  #   system = "x86_64-linux";
-  #   pkgs = nixpkgs.legacyPackages.${system};
+  #   # system = "x86_64-linux";
+  #   # pkgs = nixpkgs.legacyPackages.${system};
+  #   pkgs-stable = import nixpkgs2505 {
+  #     system = "x86_64-linux";
+  #     config.allowUnfree = true;
+  #   };
   # in
   {
     nixosConfigurations.anewlaptop = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = { inherit inputs; };
+      specialArgs = { inherit inputs /* pkgs-stable */; };
       modules = [
         ./configuration.nix
         ./noctalia.nix
