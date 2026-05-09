@@ -58,6 +58,8 @@ vim.lsp.enable(
         "lua_ls",
         "clangd",
         "tinymist",
+        "pyright",
+        "jdtls",
     }
 )
 
