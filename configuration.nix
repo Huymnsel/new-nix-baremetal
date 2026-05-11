@@ -21,7 +21,7 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  system.nixos.label = "g3_symbols_for_C-magic_wormhole_added-New_style_for_getting_old_packages-DELETE_EDGE";
+  system.nixos.label = "remove-lutris-and-up-nixpkgs-ref-to-2026-01-02-6_18_2-kernel";
 
   # boot.loader.grub = {
   #   enable = true;
@@ -293,7 +293,7 @@
     bottles
     qbittorrent
     hexchat
-    librewolf-bin
+    # librewolf-bin error: Package ‘librewolf-bin-143.0.4-1’ in /nix/store/llpp2pmwcm81h1j45bw4mz9ifxgfxmzj-source/pkgs/applications/networking/browsers/firefox/wrapper.nix:565 is marked as insecure, refusing to evaluate.
     # microsoft-edge
     chromium
     libreoffice-qt
@@ -301,39 +301,39 @@
     hunspellDicts.en_US
     eclipses.eclipse-java
     # gitg
-# LUTRIS =======================================================================
-    (lutris.override {
-        extraLibraries = pkgs: with pkgs; [
-            libtheora
-        ];
-        extraPkgs = pkgs: with pkgs; [
-            # List library dependencies here
-            libgudev
-            libvdpau
-            speex
-
-            libogg
-            libvorbis
-            opusfile
-            glib
-            xz          # For liblzma
-            freetype
-            dbus
-            gtk3
-            pango
-            cairo
-            gdk-pixbuf
-            # pkgs.libsoup_2_4
-
-            # GStreamer libs (fixes your specific warnings)
-            gst_all_1.gstreamer
-            gst_all_1.gst-plugins-base
-            gst_all_1.gst-plugins-good
-            gst_all_1.gst-plugins-bad
-            gst_all_1.gst-plugins-ugly
-            gst_all_1.gst-libav
-        ];
-    })
+    # # LUTRIS =======================================================================
+    # (lutris.override {
+    #   extraLibraries = pkgs: with pkgs; [
+    #     libtheora
+    #   ];
+    #   extraPkgs = pkgs: with pkgs; [
+    #     # List library dependencies here
+    #     libgudev
+    #     libvdpau
+    #     speex
+    #
+    #     libogg
+    #     libvorbis
+    #     opusfile
+    #     glib
+    #     xz          # For liblzma
+    #     freetype
+    #     dbus
+    #     gtk3
+    #     pango
+    #     cairo
+    #     gdk-pixbuf
+    #     # pkgs.libsoup_2_4
+    #
+    #     # GStreamer libs (fixes your specific warnings)
+    #     gst_all_1.gstreamer
+    #     gst_all_1.gst-plugins-base
+    #     gst_all_1.gst-plugins-good
+    #     gst_all_1.gst-plugins-bad
+    #     gst_all_1.gst-plugins-ugly
+    #     gst_all_1.gst-libav
+    #   ];
+    # })
 # ------------------------------------------------------------------------------
   # RICING
     waybar
