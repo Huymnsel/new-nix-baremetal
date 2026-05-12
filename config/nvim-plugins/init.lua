@@ -59,7 +59,7 @@ vim.lsp.enable(
         "clangd",
         "tinymist",
         "pyright",
-        "jdtls",
+        -- "jdtls",
     }
 )
 
@@ -110,7 +110,7 @@ vim.keymap.set({ 'i', 's' }, '<c-j>', function()
     if vim.snippet.active({ direction = 1 }) then
         return '<cmd>lua vim.snippet.jump(1)<cr>'
     else
-        return '<Tab>'
+        return '<cr>'
     end
 end, { expr = true })
 
@@ -118,7 +118,7 @@ vim.keymap.set({ 'i', 's' }, '<c-k>', function()
     if vim.snippet.active({ direction = -1 }) then
         return '<cmd>lua vim.snippet.jump(-1)<cr>'
     else
-        return '<Tab>'
+        return '<cr>'
     end
 end, { expr = true })
 
@@ -221,6 +221,17 @@ vim.api.nvim_create_autocmd("BufWritePre", {
     end,
 })
 
+-- www.youtube.com/watch?v=W6R5sDtjlZk
+-- vim.api.nvim_create_autocmd({ 'BufEnter', 'TermEnter', 'TermLeave' }, {
+--   desc = 'cd to :terminal cwd on enter',
+--   pattern = 'term://*',
+--   callback = function ()
+--     local cwd = vim.fn.resolve('proc' .. vim.b.terminal_job_pid .. '/cwd')
+--     if vim.fn.isdirectory(cwd) == 0 then return end
+--     vim.fn.chdir(cwd)
+--   end,
+-- })
+
 -- INSTALL LAZY ================================================================
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
@@ -241,236 +252,244 @@ vim.opt.rtp:prepend(lazypath)
 
 -- PLUGINS SETUP ===============================================================
 require("lazy").setup({
-    spec = {
-        {
-            "rebelot/kanagawa.nvim",
-            config = function()
-                vim.cmd.colorscheme("kanagawa-wave")
-            end
-        },
-        {
-            "nvim-treesitter/nvim-treesitter",
-            dependencies = "nvim-treesitter/nvim-treesitter-textobjects",
-            commit = "42fc28ba918343ebfd5565147a42a26580579482",
-            config = function()
-                require("nvim-treesitter.configs").setup({
-                    auto_install = false,
+  spec = {
+    { "https://github.com/brianhuster/unnest.nvim" },
+    -- {
+    --     "rebelot/kanagawa.nvim",
+    --     config = function()
+    --         vim.cmd.colorscheme("kanagawa-wave")
+    --     end
+    -- },
+    {
+      "nickkadutskyi/jb.nvim",
+      lazy = false,
+      config = function ()
+        vim.cmd("colorscheme jb")
+      end,
+    },
+    {
+      "nvim-treesitter/nvim-treesitter",
+      dependencies = "nvim-treesitter/nvim-treesitter-textobjects",
+      commit = "42fc28ba918343ebfd5565147a42a26580579482",
+      config = function()
+        require("nvim-treesitter.configs").setup({
+          auto_install = false,
 
-                    matchup = {
-                        enable = true,
-                        enable_quotes = true,
-                    },
-                    incremental_selection = {
-                        enable = true,
-                        keymaps = {
-                            init_selection = "<leader>si",
-                            node_incremental = "<leader>sn",
-                            node_decremental = "<leader>sm",
-                        },
-                    },
-                    indent = { enable = true },
-                    textobjects = {
-                        select = {
-                            enable = true,
-                            lookahead = true,
-                            keymaps = {
-                                ["ak"] = { query = "@block.outer", desc = "around block" },
-                                ["ik"] = { query = "@block.inner", desc = "inside block" },
-                                ["ac"] = { query = "@class.outer", desc = "around class" },
-                                ["ic"] = { query = "@class.inner", desc = "inside class" },
-                                ["a?"] = { query = "@conditional.outer", desc = "around conditional" },
-                                ["i?"] = { query = "@conditional.inner", desc = "inside conditional" },
-                                ["af"] = { query = "@function.outer", desc = "around function " },
-                                ["if"] = { query = "@function.inner", desc = "inside function " },
-                                ["al"] = { query = "@loop.outer", desc = "around loop" },
-                                ["il"] = { query = "@loop.inner", desc = "inside loop" },
-                                ["aa"] = { query = "@parameter.outer", desc = "around argument" },
-                                ["ia"] = { query = "@parameter.inner", desc = "inside argument" },
-                            },
-                        },
-                        move = {
-                            enable = true,
-                            set_jumps = true,
-                            goto_next_start = {
-                                ["]k"] = { query = "@block.outer", desc = "Next block start" },
-                                ["]f"] = { query = "@function.outer", desc = "Next function start" },
-                                ["]a"] = { query = "@parameter.inner", desc = "Next parameter start" },
-                            },
-                            goto_next_end = {
-                                ["]K"] = { query = "@block.outer", desc = "Next block end" },
-                                ["]F"] = { query = "@function.outer", desc = "Next function end" },
-                                ["]A"] = { query = "@parameter.inner", desc = "Next parameter end" },
-                            },
-                            goto_previous_start = {
-                                ["[k"] = { query = "@block.outer", desc = "Previous block start" },
-                                ["[f"] = { query = "@function.outer", desc = "Previous function start" },
-                                ["[a"] = { query = "@parameter.inner", desc = "Previous parameter start" },
-                            },
-                            goto_previous_end = {
-                                ["[K"] = { query = "@block.outer", desc = "Previous block end" },
-                                ["[F"] = { query = "@function.outer", desc = "Previous function end" },
-                                ["[A"] = { query = "@parameter.inner", desc = "Previous parameter end" },
-                            },
-                        },
-                        swap = {
-                            enable = true,
-                            swap_next = {
-                                [">K"] = { query = "@block.outer", desc = "Swap next block" },
-                                [">F"] = { query = "@function.outer", desc = "Swap next function" },
-                                [">A"] = { query = "@parameter.inner", desc = "Swap next parameter" },
-                            },
-                            swap_previous = {
-                                ["<K"] = { query = "@block.outer", desc = "Swap previous block" },
-                                ["<F"] = { query = "@function.outer", desc = "Swap previous function" },
-                                ["<A"] = { query = "@parameter.inner", desc = "Swap previous parameter" },
-                            },
-                        },
-                    },
-                })
-            end,
-        },
-        -- DEBUGGER ================================================================
-        {
-            "mfussenegger/nvim-dap",
-            dependencies = {
-              {
-                "rcarriga/nvim-dap-ui",
-                dependencies = { "nvim-neotest/nvim-nio" },
-                keys = {
-                  { "<leader>du", function() require("dapui").toggle() end,                                             desc = "Debug: toggle UI", },
-                },
-                opts = {
-                  icons = { expanded = "▾", collapsed = "▸", current_frame = "*" },
-                  controls = {
-                    icons = {
-                      pause = "⏸",
-                      play = "▶",
-                      step_into = "⏎",
-                      step_over = "⏭",
-                      step_out = "⏮",
-                      step_back = "b",
-                      run_last = "▶▶",
-                      terminate = "⏹",
-                      disconnect = "⏏",
-                    },
-                  },
-                },
-                config = function(_, opts)
-                  local dap = require("dap")
-                  local dapui = require("dapui")
-                  dapui.setup(opts)
-                  dap.listeners.after.event_initialized["dapui_config"] = function()
-                    dapui.open({})
-                  end
-                  dap.listeners.before.event_terminated["dapui_config"] = function()
-                    dapui.close({})
-                  end
-                  -- dap.listeners.before.event_exited["dapui_config"] = function()
-                  --   dapui.close({})
-                  -- end
-                end,
-              },
-              { "theHamsta/nvim-dap-virtual-text", opts = {}, },
-            },
-            keys = {
-              { "<leader>dc",  function() require("dap").continue() end,                                             desc = "Debug: start/continue", },
-              { "<leader>dsi", function() require("dap").step_into() end,                                            desc = "Debug: step into", },
-              { "<leader>db",  function() require("dap").toggle_breakpoint() end,                                    desc = "Debug: breakpoint toggle", },
-              { "<leader>dB",  function() require("dap").set_breakpoint(vim.fn.input "Breakpoint condition: ") end,  desc = "Debug: breakpoint conditional", },
-              { "<leader>dl",  function() require("dap").run_last() end,                                             desc = "Debug: last configuration", },
-            },
-            config = function()
-              local dap = require('dap')
-              local dapui = require('dapui')
-              local dap_utils = require("dap.utils")
-
-              local cwd = vim.fn.getcwd()
-
-              local path = vim.fs.joinpath(cwd, "bin")
-
-              local exec_opts = {
-                path = path,
-                executables = true,
-                filter = function(exec)
-                  return not exec:match("%.so([.0-9]*)")
-                end,
-              }
-
-              dap.adapters.gdb = {
-                id = "gdb",
-                type = "executable",
-                command = "gdb",
-                args = { "--quiet", "--interpreter=dap", "--eval-command", "set print pretty on" },
-              }
-              dap.configurations.c = {
-                {
-                  name = "Run executable (GDB)",
-                  type = "gdb",
-                  request = "launch",
-                  console = "integratedTerminal",
-                  program = function()
-                    return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/", "file")
-                  end,
-                  args = {},
-                  sourceFileMap = {
-                    ["/"] = cwd,
-                  },
-                  -- runInTerminal = true,
-                  cwd = "${workspaceFolder}",
-                  stopAtBeginningOfMainSubprogram = false,
-                },
-                {
-                  name = "Run executable with arguments (GDB)",
-                  type = "gdb",
-                  request = "launch",
-                  program = function()
-                    return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/", "file")
-                  end,
-                  args = function()
-                    local args_str = vim.fn.input({
-                      prompt = "Arguments: ",
-                    })
-                    return vim.split(args_str, " +")
-                  end
-                },
-                {
-                  name = "Attach to process (GDB)",
-                  type = "gdb",
-                  request = "attach",
-                  processId = require("dap.utils").pick_process,
-                },
-              }
-              dap.configurations.cpp = dap.configurations.c
-
-              -- dapui.setup({
-              --   icons = { expanded = "▾", collapsed = "▸", current_frame = "*" },
-              --   controls = {
-              --     icons = {
-              --       pause = "⏸",
-              --       play = "▶",
-              --       step_into = "⏎",
-              --       step_over = "⏭",
-              --       step_out = "⏮",
-              --       step_back = "b",
-              --       run_last = "▶▶",
-              --       terminate = "⏹",
-              --       disconnect = "⏏",
-              --     },
-              --   },
-              -- })
-
-              -- dap.listeners.after.event_initialized["dapui_config"] = dapui.open
-              -- dap.listeners.before.event_terminated["dapui_config"] = dapui.close
-              -- dap.listeners.before.event_exited["dapui_config"] = dapui.close
-              -- require("nvim-dap-virtual-text").setup()
-            end,
+          matchup = {
+            enable = true,
+            enable_quotes = true,
           },
-          -- DEBUGGER END ============================================================
+          incremental_selection = {
+            enable = true,
+            keymaps = {
+              init_selection = "<leader>si",
+              node_incremental = "<leader>sn",
+              node_decremental = "<leader>sm",
+            },
+          },
+          indent = { enable = true },
+          textobjects = {
+            select = {
+              enable = true,
+              lookahead = true,
+              keymaps = {
+                ["ak"] = { query = "@block.outer", desc = "around block" },
+                ["ik"] = { query = "@block.inner", desc = "inside block" },
+                ["ac"] = { query = "@class.outer", desc = "around class" },
+                ["ic"] = { query = "@class.inner", desc = "inside class" },
+                ["a?"] = { query = "@conditional.outer", desc = "around conditional" },
+                ["i?"] = { query = "@conditional.inner", desc = "inside conditional" },
+                ["af"] = { query = "@function.outer", desc = "around function " },
+                ["if"] = { query = "@function.inner", desc = "inside function " },
+                ["al"] = { query = "@loop.outer", desc = "around loop" },
+                ["il"] = { query = "@loop.inner", desc = "inside loop" },
+                ["aa"] = { query = "@parameter.outer", desc = "around argument" },
+                ["ia"] = { query = "@parameter.inner", desc = "inside argument" },
+              },
+            },
+            move = {
+              enable = true,
+              set_jumps = true,
+              goto_next_start = {
+                ["]k"] = { query = "@block.outer", desc = "Next block start" },
+                ["]f"] = { query = "@function.outer", desc = "Next function start" },
+                ["]a"] = { query = "@parameter.inner", desc = "Next parameter start" },
+              },
+              goto_next_end = {
+                ["]K"] = { query = "@block.outer", desc = "Next block end" },
+                ["]F"] = { query = "@function.outer", desc = "Next function end" },
+                ["]A"] = { query = "@parameter.inner", desc = "Next parameter end" },
+              },
+              goto_previous_start = {
+                ["[k"] = { query = "@block.outer", desc = "Previous block start" },
+                ["[f"] = { query = "@function.outer", desc = "Previous function start" },
+                ["[a"] = { query = "@parameter.inner", desc = "Previous parameter start" },
+              },
+              goto_previous_end = {
+                ["[K"] = { query = "@block.outer", desc = "Previous block end" },
+                ["[F"] = { query = "@function.outer", desc = "Previous function end" },
+                ["[A"] = { query = "@parameter.inner", desc = "Previous parameter end" },
+              },
+            },
+            swap = {
+              enable = true,
+              swap_next = {
+                [">K"] = { query = "@block.outer", desc = "Swap next block" },
+                [">F"] = { query = "@function.outer", desc = "Swap next function" },
+                [">A"] = { query = "@parameter.inner", desc = "Swap next parameter" },
+              },
+              swap_previous = {
+                ["<K"] = { query = "@block.outer", desc = "Swap previous block" },
+                ["<F"] = { query = "@function.outer", desc = "Swap previous function" },
+                ["<A"] = { query = "@parameter.inner", desc = "Swap previous parameter" },
+              },
+            },
+          },
+        })
+      end,
+    },
+    -- DEBUGGER ================================================================
+    {
+      "mfussenegger/nvim-dap",
+      dependencies = {
+        {
+          "rcarriga/nvim-dap-ui",
+          dependencies = { "nvim-neotest/nvim-nio" },
+          keys = {
+            { "<leader>du", function() require("dapui").toggle() end,                                             desc = "Debug: toggle UI", },
+          },
+          opts = {
+            icons = { expanded = "▾", collapsed = "▸", current_frame = "*" },
+            controls = {
+              icons = {
+                pause = "⏸",
+                play = "▶",
+                step_into = "⏎",
+                step_over = "⏭",
+                step_out = "⏮",
+                step_back = "b",
+                run_last = "▶▶",
+                terminate = "⏹",
+                disconnect = "⏏",
+              },
+            },
+          },
+          config = function(_, opts)
+            local dap = require("dap")
+            local dapui = require("dapui")
+            dapui.setup(opts)
+            dap.listeners.after.event_initialized["dapui_config"] = function()
+              dapui.open({})
+            end
+            dap.listeners.before.event_terminated["dapui_config"] = function()
+              dapui.close({})
+            end
+            -- dap.listeners.before.event_exited["dapui_config"] = function()
+            --   dapui.close({})
+            -- end
+          end,
         },
-        install = { colorscheme = { "habamax" } },
-        -- Disable auto check for updates:
-        checker = { enabled = false },
-      })
+        { "theHamsta/nvim-dap-virtual-text", opts = {}, },
+      },
+      keys = {
+        { "<leader>dc",  function() require("dap").continue() end,                                             desc = "Debug: start/continue", },
+        { "<leader>dsi", function() require("dap").step_into() end,                                            desc = "Debug: step into", },
+        { "<leader>db",  function() require("dap").toggle_breakpoint() end,                                    desc = "Debug: breakpoint toggle", },
+        { "<leader>dB",  function() require("dap").set_breakpoint(vim.fn.input "Breakpoint condition: ") end,  desc = "Debug: breakpoint conditional", },
+        { "<leader>dl",  function() require("dap").run_last() end,                                             desc = "Debug: last configuration", },
+      },
+      config = function()
+        local dap = require('dap')
+        local dapui = require('dapui')
+        local dap_utils = require("dap.utils")
 
-      -- =============================================================================
-      -- vim: sw=2
+        local cwd = vim.fn.getcwd()
+
+        local path = vim.fs.joinpath(cwd, "bin")
+
+        local exec_opts = {
+          path = path,
+          executables = true,
+          filter = function(exec)
+            return not exec:match("%.so([.0-9]*)")
+          end,
+        }
+
+        dap.adapters.gdb = {
+          id = "gdb",
+          type = "executable",
+          command = "gdb",
+          args = { "--quiet", "--interpreter=dap", "--eval-command", "set print pretty on" },
+        }
+        dap.configurations.c = {
+          {
+            name = "Run executable (GDB)",
+            type = "gdb",
+            request = "launch",
+            console = "integratedTerminal",
+            program = function()
+              return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/", "file")
+            end,
+            args = {},
+            sourceFileMap = {
+              ["/"] = cwd,
+            },
+            -- runInTerminal = true,
+            cwd = "${workspaceFolder}",
+            stopAtBeginningOfMainSubprogram = false,
+          },
+          {
+            name = "Run executable with arguments (GDB)",
+            type = "gdb",
+            request = "launch",
+            program = function()
+              return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/", "file")
+            end,
+            args = function()
+              local args_str = vim.fn.input({
+                prompt = "Arguments: ",
+              })
+              return vim.split(args_str, " +")
+            end
+          },
+          {
+            name = "Attach to process (GDB)",
+            type = "gdb",
+            request = "attach",
+            processId = require("dap.utils").pick_process,
+          },
+        }
+        dap.configurations.cpp = dap.configurations.c
+
+        -- dapui.setup({
+        --   icons = { expanded = "▾", collapsed = "▸", current_frame = "*" },
+        --   controls = {
+        --     icons = {
+        --       pause = "⏸",
+        --       play = "▶",
+        --       step_into = "⏎",
+        --       step_over = "⏭",
+        --       step_out = "⏮",
+        --       step_back = "b",
+        --       run_last = "▶▶",
+        --       terminate = "⏹",
+        --       disconnect = "⏏",
+        --     },
+        --   },
+        -- })
+
+        -- dap.listeners.after.event_initialized["dapui_config"] = dapui.open
+        -- dap.listeners.before.event_terminated["dapui_config"] = dapui.close
+        -- dap.listeners.before.event_exited["dapui_config"] = dapui.close
+        -- require("nvim-dap-virtual-text").setup()
+      end,
+    },
+    -- DEBUGGER END ============================================================
+  },
+  install = { colorscheme = { "habamax" } },
+  -- Disable auto check for updates:
+  checker = { enabled = false },
+})
+
+-- =============================================================================
+-- vim: sw=2
