@@ -268,6 +268,17 @@ require("lazy").setup({
       end,
     },
     {
+      'stevearc/oil.nvim',
+      ---@module 'oil'
+      ---@type oil.SetupOpts
+      opts = {},
+      -- Optional dependencies
+      dependencies = { { "nvim-mini/mini.icons", opts = {} } },
+      -- dependencies = { "nvim-tree/nvim-web-devicons" }, -- use if you prefer nvim-web-devicons
+      -- Lazy loading is not recommended because it is very tricky to make it work correctly in all situations.
+      lazy = false,
+    },
+    {
       "nvim-treesitter/nvim-treesitter",
       dependencies = "nvim-treesitter/nvim-treesitter-textobjects",
       commit = "42fc28ba918343ebfd5565147a42a26580579482",

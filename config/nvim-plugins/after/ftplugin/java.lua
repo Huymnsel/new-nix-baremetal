@@ -50,7 +50,7 @@ vim.api.nvim_buf_create_user_command(0, 'JaLoopForEach', expand_sop, {})
 local function public_constructor()
   local filename = vim.fn.expand("%:t:r")
   local snip = [[
-public ${1:]] .. filename .. [[}($2)
+public ${1:]] .. filename .. [[}($2) {
 	super();$0
 }]]
 
@@ -59,3 +59,25 @@ end
 
 vim.keymap.set("i", "<C-b>pc", public_constructor, { buffer=true, desc = "Insert Public Constructor" })
 vim.api.nvim_buf_create_user_command(0, 'JaSnipPubConstructor', public_constructor, {})
+-- #############################################################################
+local function public_method()
+  local snip = [[
+public ${1:method}($2) {
+	$0
+}]]
+
+  vim.snippet.expand(snip)
+end
+
+vim.keymap.set("i", "<C-b>pc", public_method, { buffer=true, desc = "Insert Public Method" })
+vim.api.nvim_buf_create_user_command(0, 'JaSnipPubMethod', public_method, {})
+-- #############################################################################
+local function public_class()
+  local snip = [[
+public class ${1:name} $2 {
+	$0
+}]]
+  vim.snippet.expand(snip)
+end
+
+vim.keymap.set("i", "<C-b>pa", public_class, { buffer=true, desc = "Insert Public Class" })
