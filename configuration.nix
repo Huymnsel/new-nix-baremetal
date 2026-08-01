@@ -21,7 +21,7 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  system.nixos.label = "remove_Google_API_key-up_nixpkgs_ref_to_1st_August_2026";
+  system.nixos.label = "remove_Google_API_key-up_nixpkgs_ref_to_1st_August_2026-AND_removed_eclipse_java_nodejs_because_HEAVY";
 
   # boot.loader.grub = {
   #   enable = true;
@@ -299,7 +299,7 @@
     libreoffice-qt
     hunspell
     hunspellDicts.en_US
-    eclipses.eclipse-java
+    # eclipses.eclipse-java
     # scenebuilder
     # gitg
     # # LUTRIS =======================================================================
@@ -363,12 +363,12 @@
     libsForQt5.qtstyleplugin-kvantum
     qt6Packages.qtstyleplugin-kvantum
   # DEV STUFF
-    nodejs
+    # nodejs
     zed-editor
     typst
     tinymist
     gawk
-    temurin-jre-bin
+    # temurin-jre-bin
     gcc
     gdb
     python3
@@ -403,7 +403,7 @@
     # wineWowPackages.waylandFull
     winetricks
     # gnumake
-    yarn
+    # yarn
     steam-run
     unzip
     unrar
