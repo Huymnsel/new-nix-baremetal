@@ -21,7 +21,7 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  system.nixos.label = "remove_Google_API_key-up_nixpkgs_ref_to_1st_August_2026-AND_removed_eclipse_java_nodejs_because_HEAVY";
+  system.nixos.label = "add-KDE-Oxygen_commit-and-build";
 
   # boot.loader.grub = {
   #   enable = true;
@@ -358,6 +358,7 @@
   # THEMING STUFF
     gtk3
     papirus-icon-theme
+    kdePackages.oxygen
     adwaita-icon-theme
     bibata-cursors
     libsForQt5.qtstyleplugin-kvantum
