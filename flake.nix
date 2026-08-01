@@ -2,9 +2,10 @@
   description = "NixOS with Noctalia";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/64049ca74d63";
-    #                                   ^^^ https://hydra.nixos.org/build/318300289
-    #                                       https://hydra.nixos.org/build/316911263/evals
+    nixpkgs.url = "github:nixos/nixpkgs/1559d3daa3ec";
+    #                                   ^^^ https://hydra.nixos.org/build/340007296
+    #                                       https://hydra.nixos.org/build/340003267/evals
+    #                                       https://hydra.nixos.org/build/339271161/evals
     # nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs2505.url = "github:nixos/nixpkgs/nixos-25.05";
 

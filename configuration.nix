@@ -21,7 +21,7 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  system.nixos.label = "remove-lutris-and-up-nixpkgs-ref-to-2026-01-02-6_18_2-kernel";
+  system.nixos.label = "remove_Google_API_key-up_nixpkgs_ref_to_1st_August_2026";
 
   # boot.loader.grub = {
   #   enable = true;
@@ -292,7 +292,7 @@
     meld
     bottles
     qbittorrent
-    hexchat
+    # hexchat
     # librewolf-bin error: Package ‘librewolf-bin-143.0.4-1’ in /nix/store/llpp2pmwcm81h1j45bw4mz9ifxgfxmzj-source/pkgs/applications/networking/browsers/firefox/wrapper.nix:565 is marked as insecure, refusing to evaluate.
     # microsoft-edge
     chromium
@@ -300,6 +300,7 @@
     hunspell
     hunspellDicts.en_US
     eclipses.eclipse-java
+    # scenebuilder
     # gitg
     # # LUTRIS =======================================================================
     # (lutris.override {
@@ -342,7 +343,8 @@
     swaylock
     brightnessctl
     pavucontrol
-    blueberry
+    # blueberry
+    blueman
     fzf
     rofi
     libnotify
@@ -355,7 +357,6 @@
     xclip
   # THEMING STUFF
     gtk3
-    andromeda-gtk-theme
     papirus-icon-theme
     adwaita-icon-theme
     bibata-cursors
@@ -390,7 +391,7 @@
     easyeffects
     nvtopPackages.intel
     intel-gpu-tools
-    protonvpn-gui
+    proton-vpn
     distrobox
     # boxbuddy # distrobox GUI
     cliphist
@@ -398,7 +399,7 @@
     zenity
     # kdePackages.kdialog
     junction
-    wineWowPackages.stableFull
+    wineWow64Packages.stableFull
     # wineWowPackages.waylandFull
     winetricks
     # gnumake
@@ -418,7 +419,6 @@
     EDITOR = "nvim";
     LIBVA_DRIVER_NAME = "iHD";
     QS_ICON_THEME = "Papirus-Light";
-    GEMINI_API_KEY = "AIzaSyDXdRFIrB5ID3W8tRAVzCcTthQBbbxNEaE";
     MANPAGER = "nvim +Man!";
     HISTCONTROL = "erasedups";
     HISTSIZE = "1000";
