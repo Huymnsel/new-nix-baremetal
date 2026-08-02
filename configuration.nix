@@ -21,7 +21,7 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  system.nixos.label = "add-KDE-Oxygen_commit-and-build";
+  system.nixos.label = "add-KDE-Oxygen_commit-and-build_AND-removed-blueman";
 
   # boot.loader.grub = {
   #   enable = true;
@@ -344,7 +344,7 @@
     brightnessctl
     pavucontrol
     # blueberry
-    blueman
+    # blueman
     fzf
     rofi
     libnotify
