@@ -21,7 +21,7 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  system.nixos.label = "add-KDE-Oxygen_commit-and-build_AND-removed-blueman";
+  system.nixos.label = "try-deduplicating-fonts";
 
   # boot.loader.grub = {
   #   enable = true;
@@ -465,6 +465,7 @@
     nerd-fonts.fira-code
     nerd-fonts.fira-mono
     nerd-fonts.noto
+    nerd-fonts.mononoki
 
     roboto
     roboto-slab
@@ -472,7 +473,7 @@
     roboto-mono
   ];
   fonts.fontconfig.useEmbeddedBitmaps = true;
-  fonts.fontDir.enable = true;
+  # fonts.fontDir.enable = true;
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
