@@ -21,7 +21,7 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  system.nixos.label = "try-deduplicating-fonts";
+  system.nixos.label = "disable_journald_writing_to_disk_NOW";
 
   # boot.loader.grub = {
   #   enable = true;
@@ -106,6 +106,13 @@
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
+
+  # Do not write journald logs to disk
+  # https://news.ycombinator.com/item?id=49290215
+  services.journald = {
+    storage = "volatile";
+    extraConfig = "MaxRetentionSec=1day";
+  };
 
   # Enable sound with pipewire.
   services.pulseaudio.enable = false;
