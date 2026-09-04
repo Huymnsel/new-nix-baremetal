@@ -21,7 +21,7 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  system.nixos.label = "disable_journald_writing_to_disk_NOW";
+  system.nixos.label = "add_tailscale_shtuff";
 
   # boot.loader.grub = {
   #   enable = true;
@@ -103,6 +103,8 @@
     variant = "";
   };
   services.xserver.videoDrivers = [ "modesetting" ];
+
+  services.tailscale.enable = true;
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
@@ -274,6 +276,7 @@
     aria2
     fastfetch
     magic-wormhole
+    tailscale
     # cloudflared
   # TUI UTILITIES
     yazi
