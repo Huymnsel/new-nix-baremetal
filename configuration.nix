@@ -21,7 +21,7 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  system.nixos.label = "add_tailscale_shtuff";
+  system.nixos.label = "change_some_weird_dns_settings";
 
   # boot.loader.grub = {
   #   enable = true;
@@ -48,10 +48,10 @@
   # Enable networking
   networking.networkmanager = {
     enable = true;
-    dns = "none";
-    insertNameservers = [ "8.8.8.8" "1.1.1.1" ];
+    # dns = "none";
+    insertNameservers = [ "1.1.1.1" "8.8.8.8" ];
   };
-  # networking.nameservers = [ "1.1.1.1" "1.0.0.1" ];
+  networking.nameservers = [ "1.1.1.1" "8.8.8.8" ];
 
   # Set your time zone.
   time.timeZone = "Asia/Ho_Chi_Minh";
