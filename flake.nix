@@ -21,9 +21,14 @@
       url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nixos-core = {
+      url = "github:manic-systems/nixos-core";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, nixpkgs2505, nix-index-database, ... }@inputs:
+  outputs = { self, nixpkgs, nixpkgs2505, nixos-core, nix-index-database, ... }@inputs:
   # let
   #   # system = "x86_64-linux";
   #   # pkgs = nixpkgs.legacyPackages.${system};
@@ -40,6 +45,9 @@
         ./configuration.nix
         ./noctalia.nix
         nix-index-database.nixosModules.default
+
+        nixos-core.nixosModules.default
+        { system.nixos-core.enable = true; }
         # ({ pkgs, ... }:
         # {
         #   environment.systemPackages = [

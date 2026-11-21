@@ -20,6 +20,26 @@
         "type": "github"
       }
     },
+    "nixos-core": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794651602,
+        "narHash": "sha256-vadrXCxy5s8uAZ+4bB5/gNuR71SbaIgHpGq0JeRY2g4=",
+        "owner": "manic-systems",
+        "repo": "nixos-core",
+        "rev": "80edbeb8f8d45f72c4e788b586ce59fa4a2611b4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "manic-systems",
+        "repo": "nixos-core",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1785454630,
@@ -75,6 +95,7 @@
     "root": {
       "inputs": {
         "nix-index-database": "nix-index-database",
+        "nixos-core": "nixos-core",
         "nixpkgs": "nixpkgs",
         "nixpkgs2505": "nixpkgs2505",
         "noctalia": "noctalia",
