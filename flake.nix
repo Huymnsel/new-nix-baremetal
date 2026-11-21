@@ -2,10 +2,10 @@
   description = "NixOS with Noctalia";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/1559d3daa3ec";
-    #                                   ^^^ https://hydra.nixos.org/build/340007296
-    #                                       https://hydra.nixos.org/build/340003267/evals
-    #                                       https://hydra.nixos.org/build/339271161/evals
+    nixpkgs.url = "github:nixos/nixpkgs/9996594bd38077de6a018ec17453ba3d99182787"; # short ver 9996594bd380
+    #                                   ^^^ https://hydra.nixos.org/build/354328769/evals kde plasma-desktop 6.8.3
+    #                                       https://hydra.nixos.org/build/354359973 job tested
+    #                                       https://hydra.nixos.org/build/353992218/evals linux_latest 7.3.5
     # nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs2505.url = "github:nixos/nixpkgs/nixos-25.05";
 

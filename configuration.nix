@@ -21,7 +21,7 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  system.nixos.label = "add_qhuy_to_dialout_group-fix_dumb_mistake_in_programs_nh_flake";
+  system.nixos.label = "updated_November_2026_kernel_7.3.5_plasma_6.8.3";
 
   # boot.loader.grub = {
   #   enable = true;
@@ -95,6 +95,7 @@
       kdePackages.qtvirtualkeyboard
     ];
   };
+  services.displayManager.defaultSession = "plasma";
   services.desktopManager.plasma6.enable = true;
 
   # Configure keymap in X11
@@ -111,9 +112,9 @@
 
   # Do not write journald logs to disk
   # https://news.ycombinator.com/item?id=49290215
-  services.journald = {
-    storage = "volatile";
-    extraConfig = "MaxRetentionSec=1day";
+  services.journald.settings.Journal = {
+    Storage = "volatile";
+    MaxRetentionSec = "1day";
   };
 
   # Enable sound with pipewire.
@@ -237,7 +238,9 @@
     dockerSocket.enable = true;
   };
   virtualisation.containers.registries = {
-    search = [ "docker.io" "quay.io" "ghcr.io" ];
+    settings = {
+      unqualified-search-registries = [ "docker.io" "quay.io" "ghcr.io" ];
+    };
     # insecure = [ "localhost:5000" ]; # Uncomment when want to run something like `podman pull localhost:5000/myimage:latest`
   };
 
