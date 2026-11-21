@@ -21,7 +21,7 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  system.nixos.label = "change_some_weird_dns_settings";
+  system.nixos.label = "add_qhuy_to_dialout_group-fix_dumb_mistake_in_programs_nh_flake";
 
   # boot.loader.grub = {
   #   enable = true;
@@ -201,7 +201,7 @@
   users.users.qhuy = {
     isNormalUser = true;
     description = "Quang Huy";
-    extraGroups = [ "podman" "docker" "networkmanager" "wheel" "input" ];
+    extraGroups = [ "podman" "docker" "networkmanager" "wheel" "input" "dialout" ];
     packages = with pkgs; [
       kdePackages.kate
       # thunderbird
@@ -223,7 +223,7 @@
   };
   programs.nh = {
     enable = true;
-    flake = "/home/tqhuy/nixos-dotfiles";
+    flake = "/home/qhuy/nixos-dotfiles";
   };
 
   # Allow unfree packages
@@ -277,6 +277,8 @@
     fastfetch
     magic-wormhole
     tailscale
+    postgresql
+    pgadmin4-desktopmode
     # cloudflared
   # TUI UTILITIES
     yazi
