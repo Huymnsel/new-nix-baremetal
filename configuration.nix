@@ -21,7 +21,7 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  system.nixos.label = "updated_November_2026_kernel_7.3.5_plasma_6.8.3";
+  system.nixos.label = "add_wireshark";
 
   # boot.loader.grub = {
   #   enable = true;
@@ -202,7 +202,7 @@
   users.users.qhuy = {
     isNormalUser = true;
     description = "Quang Huy";
-    extraGroups = [ "podman" "docker" "networkmanager" "wheel" "input" "dialout" ];
+    extraGroups = [ "podman" "docker" "networkmanager" "wheel" "input" "dialout" "wireshark" ];
     packages = with pkgs; [
       kdePackages.kate
       # thunderbird
@@ -214,6 +214,9 @@
   programs.chromium.enable = true;
   # programs.waybar.enable = true;
   programs.niri.enable = true;
+
+  programs.wireshark.enable = true;
+
   programs.starship = {
     enable = true;
     presets = [ "nerd-font-symbols" ];
@@ -307,6 +310,7 @@
     meld
     bottles
     qbittorrent
+    wireshark
     # hexchat
     # librewolf-bin error: Package ‘librewolf-bin-143.0.4-1’ in /nix/store/llpp2pmwcm81h1j45bw4mz9ifxgfxmzj-source/pkgs/applications/networking/browsers/firefox/wrapper.nix:565 is marked as insecure, refusing to evaluate.
     # microsoft-edge
@@ -491,6 +495,10 @@
   # fonts.fontDir.enable = true;
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.extraOptions = ''
+    extra-substituters = https://devenv.cachix.org
+    extra-trusted-public-keys = devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw=
+  '';
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
