@@ -167,22 +167,6 @@
         ];
       };
     };
-
-    # extraConfig.pipewire = {
-    #   "10-set-quantums" = {
-    #     "context.properties" = {
-    #       "default.clock.quantum" = 2048;
-    #       "default.clock.min-quantum" = 1024;
-    #       "default.clock.max-quantum" = 4096;
-    #     };
-    #   };
-    # };
-    # If you want to use JACK applications, uncomment this
-    # jack.enable = true;
-
-    # use the example session manager (no others are packaged yet so this is enabled by default,
-    # no need to redefine it in your config for now)
-    # media-session.enable = true;
   };
 
     # Enable touchpad support (enabled default in most desktopManager).
@@ -326,39 +310,6 @@
     # eclipses.eclipse-java
     # scenebuilder
     # gitg
-    # # LUTRIS =======================================================================
-    # (lutris.override {
-    #   extraLibraries = pkgs: with pkgs; [
-    #     libtheora
-    #   ];
-    #   extraPkgs = pkgs: with pkgs; [
-    #     # List library dependencies here
-    #     libgudev
-    #     libvdpau
-    #     speex
-    #
-    #     libogg
-    #     libvorbis
-    #     opusfile
-    #     glib
-    #     xz          # For liblzma
-    #     freetype
-    #     dbus
-    #     gtk3
-    #     pango
-    #     cairo
-    #     gdk-pixbuf
-    #     # pkgs.libsoup_2_4
-    #
-    #     # GStreamer libs (fixes your specific warnings)
-    #     gst_all_1.gstreamer
-    #     gst_all_1.gst-plugins-base
-    #     gst_all_1.gst-plugins-good
-    #     gst_all_1.gst-plugins-bad
-    #     gst_all_1.gst-plugins-ugly
-    #     gst_all_1.gst-libav
-    #   ];
-    # })
 # ------------------------------------------------------------------------------
   # RICING
     waybar
