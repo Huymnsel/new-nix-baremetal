@@ -43,7 +43,7 @@
       specialArgs = { inherit inputs /* pkgs-stable */; };
       modules = [
         ./configuration.nix
-        ./noctalia.nix
+        # ./noctalia.nix
         nix-index-database.nixosModules.default
 
         nixos-core.nixosModules.default

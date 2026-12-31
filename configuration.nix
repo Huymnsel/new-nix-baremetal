@@ -21,7 +21,7 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  system.nixos.label = "add_wireshark";
+  system.nixos.label = "add_obsidian_now_wow-not_use_niri_or_noctalia_enable_anymore-add_victor-mono_font";
 
   # boot.loader.grub = {
   #   enable = true;
@@ -59,6 +59,8 @@
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
 
+  i18n.extraLocales = "all";
+  
   i18n.extraLocaleSettings = {
     LC_ADDRESS = "vi_VN";
     LC_IDENTIFICATION = "vi_VN";
@@ -213,7 +215,8 @@
   programs.firefox.enable = true;
   programs.chromium.enable = true;
   # programs.waybar.enable = true;
-  programs.niri.enable = true;
+  # programs.niri.enable = true;
+  programs.mango.enable = true;
 
   programs.wireshark.enable = true;
 
@@ -308,9 +311,11 @@
     # swaynotificationcenter
     pcmanfm
     meld
+    obsidian
     bottles
     qbittorrent
     wireshark
+    syncthing
     # hexchat
     # librewolf-bin error: Package ‘librewolf-bin-143.0.4-1’ in /nix/store/llpp2pmwcm81h1j45bw4mz9ifxgfxmzj-source/pkgs/applications/networking/browsers/firefox/wrapper.nix:565 is marked as insecure, refusing to evaluate.
     # microsoft-edge
@@ -357,6 +362,7 @@
 # ------------------------------------------------------------------------------
   # RICING
     waybar
+    noctalia
     fuzzel
     wlogout
     swaylock
@@ -485,6 +491,7 @@
     nerd-fonts.fira-mono
     nerd-fonts.noto
     nerd-fonts.mononoki
+    nerd-fonts.victor-mono
 
     roboto
     roboto-slab
