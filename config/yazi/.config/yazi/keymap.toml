@@ -1,4 +1,0 @@
-[[mgr.prepend_keymap]]
-on   = [ "g", "u" ]
-run  = "cd ~/projects/uni"
-desc = "Jump to uni"
